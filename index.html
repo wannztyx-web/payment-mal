@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malspuh - Premium Payment Gateway</title>
+    <style>
+        /* CSS Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+        :root {
+            --primary-color: #6c5ce7;
+            --secondary-color: #a29bfe;
+            --accent-color: #fd79a8;
+            --dark-color: #2d3436;
+            --light-color: #f5f6fa;
+            --gradient: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 50%, #fd79a8 100%);
+            --glass-bg: rgba(255, 255, 255, 0.15);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+
+        body {
+            background: var(--gradient);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: var(--light-color);
+            position: relative;
+            animation: gradientShift 15s ease infinite;
+            background-size: 400% 400%;
+        }
+
+        /* Background Animation */
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Elements */
+        .floating-element {
+            position: absolute;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 50%;
+            z-index: -1;
+            animation: float 15s ease-in-out infinite;
+        }
+
+        .floating-element:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            left: 5%;
+            background: rgba(253, 121, 168, 0.2);
+        }
+
+        .floating-element:nth-child(2) {
+            width: 200px;
+            height: 200px;
+            bottom: 15%;
+            right: 10%;
+            background: rgba(108, 92, 231, 0.2);
+            animation-delay: 2s;
+        }
+
+        .floating-element:nth-child(3) {
+            width: 150px;
+            height: 150px;
+            top: 50%;
+            left: 20%;
+            background: rgba(162, 155, 254, 0.2);
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            margin-bottom: 3rem;
+            animation: fadeInDown 1s ease;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #fff, #a29bfe);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .tagline {
+            font-size: 1rem;
+            font-weight: 300;
+            opacity: 0.8;
+            margin-top: 0.5rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        /* Payment Card */
+        .payment-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: var(--glass-shadow);
+            border: 1px solid var(--glass-border);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            transition: all 0.5s ease;
+            animation: cardEntrance 1s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .payment-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                rgba(255, 255, 255, 0.1) 0%,
+                rgba(255, 255, 255, 0) 60%
+            );
+            transform: rotate(30deg);
+            z-index: -1;
+        }
+
+        .payment-card:hover {
+            transform: translateY(-10px) rotateX(5deg) rotateY(5deg);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes cardEntrance {
+            from {
+                opacity: 0;
+                transform: translateY(50px) rotateX(30deg);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) rotateX(0);
+            }
+        }
+
+        .card-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, #fff, #a29bfe);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .payment-method {
+            margin-bottom: 2rem;
+        }
+
+        .method-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .method-title i {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+
+        .method-details {
+            background: rgba(0, 0, 0, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .method-details:hover {
+            background: rgba(0, 0, 0, 0.2);
+            transform: translateX(5px);
+        }
+
+        .method-number {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .qris-container {
+            text-align: center;
+            margin: 1.5rem 0;
+            animation: pulse 2s infinite;
+        }
+
+        .qris-image {
+            max-width: 250px;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .qris-image:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+            box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(108, 92, 231, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            margin-left: 1rem;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary-color);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                45deg,
+                rgba(255, 255, 255, 0.1) 0%,
+                rgba(255, 255, 255, 0.3) 50%,
+                rgba(255, 255, 255, 0.1) 100%
+            );
+            transform: translateX(-100%);
+            transition: all 0.5s ease;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            transform: translateX(100%);
+        }
+
+        /* 3D Animation Section */
+        .animation-section {
+            position: relative;
+            height: 400px;
+            perspective: 1000px;
+        }
+
+        .floating-card {
+            position: absolute;
+            width: 300px;
+            height: 180px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            box-shadow: var(--glass-shadow);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 1.5rem;
+            transform-style: preserve-3d;
+            animation: float3D 8s ease-in-out infinite;
+        }
+
+        .floating-card:nth-child(1) {
+            top: 0;
+            left: 0;
+            background: rgba(108, 92, 231, 0.3);
+            animation-delay: 0s;
+        }
+
+        .floating-card:nth-child(2) {
+            top: 50%;
+            right: 0;
+            background: rgba(253, 121, 168, 0.3);
+            animation-delay: 1s;
+        }
+
+        .floating-card:nth-child(3) {
+            bottom: 0;
+            left: 30%;
+            background: rgba(162, 155, 254, 0.3);
+            animation-delay: 2s;
+        }
+
+        @keyframes float3D {
+            0% { transform: translateY(0) rotateY(0) rotateX(0); }
+            50% { transform: translateY(-20px) rotateY(10deg) rotateX(5deg); }
+            100% { transform: translateY(0) rotateY(0) rotateX(0); }
+        }
+
+        .card-chip {
+            width: 40px;
+            height: 30px;
+            background: linear-gradient(135deg, #ddd 0%, #fff 50%, #ddd 100%);
+            border-radius: 5px;
+            position: relative;
+        }
+
+        .card-chip::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                135deg,
+                rgba(0, 0, 0, 0.1) 0%,
+                rgba(255, 255, 255, 0.3) 50%,
+                rgba(0, 0, 0, 0.1) 100%
+            );
+            border-radius: 5px;
+        }
+
+        .card-number {
+            font-family: 'Courier New', monospace;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-details {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .card-logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+        }
+
+        /* Confirmation Section */
+        .confirmation {
+            margin-top: 3rem;
+            text-align: center;
+            animation: fadeInUp 1s ease;
+        }
+
+        .confirmation p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .telegram-link {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .telegram-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent-color);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.3s ease;
+        }
+
+        .telegram-link:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 5rem;
+            text-align: center;
+            padding: 2rem 0;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            animation: fadeIn 1.5s ease;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .animation-section {
+                height: 300px;
+                margin-top: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .logo {
+                font-size: 2rem;
+            }
+
+            .payment-card {
+                padding: 1.5rem;
+            }
+
+            .card-title {
+                font-size: 1.5rem;
+            }
+
+            .floating-card {
+                width: 250px;
+                height: 150px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Floating Background Elements -->
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+
+    <div class="container">
+        <header>
+            <div>
+                <div class="logo">Malspuh</div>
+                <div class="tagline">Premium Payment Gateway</div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="payment-card">
+                <h1 class="card-title">Payment Methods</h1>
+                
+                <div class="payment-method">
+                    <h3 class="method-title"><i class="fas fa-mobile-alt"></i> Dana</h3>
+                    <div class="method-details">
+                        <div class="method-number">085773073670</div>
+                        <div>Transfer via DANA app</div>
+                    </div>
+                </div>
+
+                <div class="payment-method">
+                    <h3 class="method-title"><i class="fab fa-google-wallet"></i> Gopay</h3>
+                    <div class="method-details">
+                        <div>Scan QRIS code below</div>
+                    </div>
+                </div>
+
+                <div class="payment-method">
+                    <h3 class="method-title"><i class="fas fa-wallet"></i> OVO</h3>
+                    <div class="method-details">
+                        <div>Scan QRIS code below</div>
+                    </div>
+                </div>
+
+                <div class="qris-container">
+                    <img src="https://ik.imagekit.io/0wwtcmjp9/QRIS.png?updatedAt=1754993494680" alt="QRIS Code" class="qris-image">
+                    <div class="btn-group" style="margin-top: 1rem;">
+                        <a href="https://ik.imagekit.io/0wwtcmjp9/QRIS.png?updatedAt=1754993494680" download class="btn btn-primary">Unduh QRIS</a>
+                        <a href="https://ik.imagekit.io/0wwtcmjp9/QRIS.png?updatedAt=1754993494680" target="_blank" class="btn btn-secondary">Lihat QRIS</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="animation-section">
+                <div class="floating-card">
+                    <div class="card-chip"></div>
+                    <div class="card-number">•••• •••• •••• 4242</div>
+                    <div class="card-details">
+                        <div>MALSPUH</div>
+                        <div class="card-logo">VVIP</div>
+                    </div>
+                </div>
+                <div class="floating-card">
+                    <div class="card-chip"></div>
+                    <div class="card-number">•••• •••• •••• 5252</div>
+                    <div class="card-details">
+                        <div>PREMIUM</div>
+                        <div class="card-logo">3D</div>
+                    </div>
+                </div>
+                <div class="floating-card">
+                    <div class="card-chip"></div>
+                    <div class="card-number">•••• •••• •••• 3636</div>
+                    <div class="card-details">
+                        <div>PAYMENT</div>
+                        <div class="card-logo">CARD</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="confirmation">
+            <p>Harap konfirmasi jika sudah transfer ke Telegram berikut:</p>
+            <a href="https://t.me/malnotsepuh" class="telegram-link" target="_blank">
+                <i class="fab fa-telegram"></i> t.me/malnotsepuh
+            </a>
+        </div>
+
+        <footer>
+            &copy; 2023 Malspuh Payment Gateway. All rights reserved.
+        </footer>
+    </div>
+
+    <script>
+        // Additional interactive animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add ripple effect to buttons
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    const x = e.clientX - e.target.getBoundingClientRect().left;
+                    const y = e.clientY - e.target.getBoundingClientRect().top;
+                    
+                    const ripple = document.createElement('span');
+                    ripple.className = 'ripple';
+                    ripple.style.left = `${x}px`;
+                    ripple.style.top = `${y}px`;
+                    
+                    this.appendChild(ripple);
+                    
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 1000);
+                });
+            });
+
+            // Animate elements on scroll
+            const animateOnScroll = function() {
+                const elements = document.querySelectorAll('.payment-card, .animation-section, .confirmation');
+                elements.forEach(element => {
+                    const elementPosition = element.getBoundingClientRect().top;
+                    const windowHeight = window.innerHeight;
+                    
+                    if (elementPosition < windowHeight - 100) {
+                        element.style.opacity = '1';
+                        element.style.transform = 'translateY(0)';
+                    }
+                });
+            };
+            
+            window.addEventListener('scroll', animateOnScroll);
+            animateOnScroll(); // Trigger on load
+        });
+    </script>
+</body>
+  </html>
